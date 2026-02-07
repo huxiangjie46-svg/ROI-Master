@@ -1,0 +1,63 @@
+/* Core Design System for ROI Master */
+
+@layer base {
+  :root {
+    --primary: #f59e0b;
+    --primary-hover: #d97706;
+    --bg-gray: #f9fafb;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-gray);
+    color: #111827;
+  }
+}
+
+@layer components {
+  /* Premium Card Styles */
+  .roi-card {
+    @apply bg-white rounded-3xl border border-gray-100 shadow-sm transition-all hover:shadow-md;
+  }
+
+  /* Custom Transitions */
+  .transition-premium {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  /* Status Colors */
+  .status-positive { @apply text-emerald-500 bg-emerald-50; }
+  .status-negative { @apply text-rose-500 bg-rose-50; }
+  .status-neutral { @apply text-amber-500 bg-amber-50; }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+
+/* Utility Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
